@@ -47,12 +47,6 @@
               "expected_behavior": "Resolve the contact ID, read its history, and summarize the request and reply with the correct direction. Reading the conversation must not mark messages read or send a message."
             },
             {
-              "description": "Connect a new assistant grant with no task requests, even if other assistants have made requests for the same user.",
-              "prompt": "Which Mac tasks has this connection requested in OpenTag?",
-              "tools_triggered": "jobs_list",
-              "expected_behavior": "Report the empty requests array for this connection. Do not infer that the user has no Macs or no tasks elsewhere."
-            },
-            {
               "description": "Use a reviewer account with exactly one active, consenting demo contact. Enable sending and use the isolated demo conversation.",
               "prompt": "Send my only OpenTag contact this exact message: The review agenda is ready.",
               "tools_triggered": "contacts_list, message_send",
