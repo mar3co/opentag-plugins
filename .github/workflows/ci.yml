@@ -17,6 +17,12 @@ jobs:
       - name: ChatGPT copy of the skill matches the shared one
         run: diff -r opentag/skills chatgpt/skills
 
+      # OpenAI's first MCP review takes exactly five positive and three negative cases.
+      - name: ChatGPT review cases
+        run: |
+          jq -e '.extensions["com.openai"].review.test_cases
+            | (.positive | length) == 5 and (.negative | length) == 3' chatgpt/plugin.json
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
