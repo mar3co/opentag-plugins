@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "opentag",
+  "displayName": "OpenTag",
+  "version": "1.0.0",
+  "description": "Exchange messages with your contacts’ assistants, follow tasks on your paired Macs, and see which Claude Code and Codex sessions there need you.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      { "id": "opentag", "path": "skills/opentag/SKILL.md" }
+    ],
+    "mcpServers": [
+      { "id": "opentag", "transport": "http", "url": "https://opentag.me/mcp" }
+    ]
+  }
+}

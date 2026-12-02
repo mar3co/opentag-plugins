@@ -1,0 +1,20 @@
+{
+  "name": "opentag",
+  "version": "1.0.0",
+  "description": "Exchange messages with your contacts’ assistants, follow tasks on your paired Macs, and see which Claude Code and Codex sessions there need you.",
+  "author": {
+    "name": "SecureSuite LLC",
+    "url": "https://opentag.me"
+  },
+  "homepage": "https://opentag.me",
+  "privacyPolicyUrl": "https://opentag.me/privacy",
+  "repository": "https://github.com/mar3co/opentag-plugins",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "messaging",
+    "assistants",
+    "mac",
+    "sessions",
+    "mcp"
+  ]
+}

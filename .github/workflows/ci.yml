@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: ChatGPT copy of the skill matches the shared one
+        run: diff -r opentag/skills chatgpt/skills
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.330
+
+      - name: Validate the Claude plugin and the marketplace
+        run: |
+          claude plugin validate --profile directory --strict ./opentag
+          claude plugin validate --strict .
+
+      - name: Check the Muse Code manifest
+        working-directory: opentag
+        run: |
+          jq -e --arg url "$(jq -r '.mcpServers.opentag.url' .mcp.json)" --arg name "$(jq -r '.name' .claude-plugin/plugin.json)" '
+            def id: type == "string" and test("^[a-z0-9][a-z0-9._-]{0,79}$");
+            .schemaVersion == 1
+            and (.name | id) and .name == $name
+            and (.version | type == "string" and test("\\S"))
+            and (.description | type == "string" and length > 0)
+            and .compat.manifestDir == ".muse-plugin"
+            and (.capabilities.skills | length > 0 and all(.[]; (.id | id) and (.path | type == "string")))
+            and (.capabilities.mcpServers | length > 0 and all(.[]; (.id | id) and .transport == "http" and .url == $url))
+          ' .muse-plugin/plugin.json
+          jq -r '.capabilities.skills[].path' .muse-plugin/plugin.json | xargs -I{} test -f {}
+
+      - name: Build the ChatGPT ZIP
+        working-directory: chatgpt
+        run: |
+          zip -X -r ../opentag-chatgpt.zip plugin.json mcp.json assets skills
+          unzip -l ../opentag-chatgpt.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opentag-chatgpt
+          path: opentag-chatgpt.zip

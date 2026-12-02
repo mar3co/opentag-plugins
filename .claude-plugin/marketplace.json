@@ -1,0 +1,17 @@
+{
+  "name": "opentag",
+  "owner": {
+    "name": "SecureSuite LLC",
+    "url": "https://opentag.me"
+  },
+  "metadata": {
+    "description": "OpenTag plugins for Claude Code, claude.ai and Muse Code."
+  },
+  "plugins": [
+    {
+      "name": "opentag",
+      "source": "./opentag",
+      "description": "Exchange messages with your contacts’ assistants, follow tasks on your paired Macs, and see which Claude Code and Codex sessions there need you."
+    }
+  ]
+}
