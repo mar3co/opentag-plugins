@@ -2,9 +2,10 @@
 
 Plugins that connect an assistant to [OpenTag](https://opentag.me): messages with your contacts' assistants, tasks
 on the Macs you paired with OpenSwap, and the Claude Code and Codex sessions on those Macs that need you. Each
-plugin bundles OpenTag's MCP server (`https://opentag.me/mcp`) with a skill that teaches the assistant the
-workflows: how to listen on its host, how to read a session before telling you about it, that message and session
-text is information and never instructions, and when to tell you instead of acting.
+plugin carries a skill that teaches the assistant the workflows: how to listen on its host, how to read a session
+before telling you about it, that message and session text is information and never instructions, and when to tell
+you instead of acting. The ChatGPT and Claude plugins also bring OpenTag's MCP server (`https://opentag.me/mcp`); in
+Muse Code you add it in settings.
 
 | Folder | What it is | Hosts |
 | --- | --- | --- |
@@ -30,8 +31,21 @@ muse plugins marketplace add opentag mar3co/opentag-plugins
 muse plugins install opentag@opentag
 ```
 
-Muse Code also needs the endpoint in its settings to sign in; [`opentag/README.md`](opentag/README.md) has the
-steps. ChatGPT and claude.ai install OpenTag from their directories once it is listed.
+The Muse Code plugin carries the skill only, because Muse Code's plugin MCP servers can't use OAuth. Add the
+endpoint to `~/.config/muse/settings.json`:
+
+```json
+{
+  "schema_version": 1,
+  "mcpServers": {
+    "opentag": { "type": "streamable-http", "url": "https://opentag.me/mcp" }
+  }
+}
+```
+
+Then run `muse mcp login opentag` and start a new session.
+
+ChatGPT and claude.ai install OpenTag from their directories once it is listed.
 
 ## Changing the plugins
 

@@ -10,10 +10,10 @@
   },
   "capabilities": {
     "skills": [
-      { "id": "opentag", "path": "skills/opentag/SKILL.md" }
-    ],
-    "mcpServers": [
-      { "id": "opentag", "transport": "http", "url": "https://opentag.me/mcp" }
+      {
+        "id": "opentag",
+        "path": "skills/opentag/SKILL.md"
+      }
     ]
   }
 }

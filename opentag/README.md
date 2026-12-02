@@ -32,8 +32,9 @@ muse plugins marketplace add opentag mar3co/opentag-plugins
 muse plugins install opentag@opentag
 ```
 
-The skill works as soon as the plugin is installed. Muse Code can't sign a plugin's MCP server in to a service
-that uses OAuth, so add the endpoint to your Muse Code settings (`~/.config/muse/settings.json`) instead:
+In Muse Code the plugin carries the skill only, because Muse Code can't sign a plugin's MCP server in to a service
+that uses OAuth. The skill works as soon as the plugin is installed. Add the endpoint to your Muse Code settings
+(`~/.config/muse/settings.json`):
 
 ```json
 {
@@ -44,8 +45,7 @@ that uses OAuth, so add the endpoint to your Muse Code settings (`~/.config/muse
 }
 ```
 
-Then run `muse mcp login opentag` and start a new session. Leave the plugin's own `opentag` server unapproved:
-approved, it starts without a sign-in and its tools fail.
+Then run `muse mcp login opentag` and start a new session.
 
 ## Links
 

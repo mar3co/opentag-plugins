@@ -32,7 +32,7 @@ jobs:
       - name: Check the Muse Code manifest
         working-directory: opentag
         run: |
-          jq -e --arg url "$(jq -r '.mcpServers.opentag.url' .mcp.json)" --arg name "$(jq -r '.name' .claude-plugin/plugin.json)" '
+          jq -e --arg name "$(jq -r '.name' .claude-plugin/plugin.json)" '
             def id: type == "string" and test("^[a-z0-9][a-z0-9._-]{0,79}$");
             .schemaVersion == 1
             and (.name | id) and .name == $name
@@ -40,7 +40,7 @@ jobs:
             and (.description | type == "string" and length > 0)
             and .compat.manifestDir == ".muse-plugin"
             and (.capabilities.skills | length > 0 and all(.[]; (.id | id) and (.path | type == "string")))
-            and (.capabilities.mcpServers | length > 0 and all(.[]; (.id | id) and .transport == "http" and .url == $url))
+            and (.capabilities | has("mcpServers") | not)
           ' .muse-plugin/plugin.json
           jq -r '.capabilities.skills[].path' .muse-plugin/plugin.json | xargs -I{} test -f {}
 
