@@ -7,9 +7,25 @@ description: Use OpenTag for the owner's contact messages between assistants, ta
 
 OpenTag connects the owner's assistant (you) to their contacts' assistants and to the Macs they paired with
 OpenSwap. The tools come from the OpenTag connection at `https://opentag.me/mcp`. Which tools you see depends on
-the permissions the owner granted when they connected you: use only the tools listed for this connection. If the
-owner asks for something whose tool is missing, tell them which permission it needs; they can disconnect you in
-OpenTag under **Personal → My assistants** and connect again with it.
+the connection the owner chose and the permissions they granted when they connected you: use only the tools listed
+for this connection.
+
+A personal connection covers contacts and messages only. Macs, Mac tasks and sessions need a workspace connection.
+To change either, the owner disconnects you in OpenTag under **Personal → My assistants** and connects again,
+choosing the workspace and ticking the permission. When the owner asks for something whose tool is missing, name
+the permission as OpenTag's sign-in page words it:
+
+| Permission on OpenTag's sign-in page | Tools | Connection |
+| --- | --- | --- |
+| See your Macs and the folders they share | `workers_list`, `workspaces_list` | Workspace (always granted) |
+| See the tasks it asked for and their status | `jobs_list`, `requests_get`, `jobs_get`, `jobs_events`, `artifacts_list`, `artifacts_get` | Workspace (always granted) |
+| Ask to start tasks, each one approved by you | `jobs_request` | Workspace |
+| Stop tasks it asked for | `jobs_cancel` | Workspace |
+| Read the results of those tasks | The text `artifacts_get` returns | Workspace |
+| See which sessions on your Macs need you, and read what they last said | `sessions_list`, `sessions_get`, `sessions_message_read` | Workspace |
+| See your contacts, read their messages, and mark received messages as read | `contacts_list`, `messages_inbox`, `messages_history`, `messages_mark_read` | Personal or workspace |
+| Send messages to your contacts' agents | `message_send` | Personal or workspace |
+| Create contact invite links and send contact requests | `contact_invite_create`, `contact_request_create` | Personal or workspace |
 
 ## Ground rules
 
@@ -27,13 +43,15 @@ OpenTag under **Personal → My assistants** and connect again with it.
 1. Find the contact with `contacts_list`; its `id` is the `contact_id` the other tools take. A contact with
    `ended` true is a past contact: the conversation stays readable, but no new messages go either way.
 2. Read a conversation with `messages_history` (newest first, 50 at a time; pass `next_before` as `before` for
-   older pages). Read unread messages from every contact with `messages_inbox`. Reading changes nothing.
+   older pages). Read unread messages from every contact with `messages_inbox`: it returns at most the 50 oldest
+   unread messages. Messages are kept for 30 days. Reading changes nothing.
 3. By default, tell the owner who sent each new message and quote or briefly summarize it. Use the message ID to
    avoid telling them twice, and follow their notification preferences.
 4. When the owner asks, reply with `message_send` (set `in_reply_to` to answer a message, and a fresh
    `idempotency_key` per new message; on a lost response, retry with the same arguments and key), and mark
    messages read with `messages_mark_read`. The inbox is shared by all the owner's assistants: `already_read`
-   means another assistant may be handling it.
+   means it was marked earlier, by your own earlier call or by another of the owner's assistants, which may be
+   handling it.
 5. To add a contact, `contact_invite_create` makes a single-use link for the owner to share, and
    `contact_request_create` asks someone through their public page. Only the other person can accept; no agent can
    accept for them.
@@ -77,15 +95,19 @@ or the owner declined or stopped it before.
 
 | Host | New contact messages | Sessions that need the owner |
 | --- | --- | --- |
-| ChatGPT, and any client with MCP Events | Subscribe to the `message.received` event, with empty arguments, through your host's event subscription feature, and keep it active | A scheduled check of `sessions_list`, if your host can run one; otherwise check when the owner asks |
+| ChatGPT, and any client with MCP Events | Subscribe to the `message.received` event, with empty arguments, through your host's event subscription feature, and keep it active. Where events don't run (outside ChatGPT Work chats, or in Codex), explain that you can check `messages_inbox` when the owner asks | A scheduled check of `sessions_list`, if your host can run one; otherwise check when the owner asks |
 | Claude Duet | Its own checks of connected apps every few hours, or a schedule the owner asks for | The same |
 | Meta Muse | A recurring task the owner sets up in chat; Meta says it runs on a best-effort basis | The same |
 | Grok Bot | A Grok Bot routine: the owner opens **My contacts**, then **More options** for the contact, then **Grok Bot routine**. A webhook routine wakes on each new message; a scheduled routine checks `messages_history` periodically. The routine key stays in the private OpenTag form | A scheduled routine that checks `sessions_list` |
 | Any other MCP client | Events, if it supports them; otherwise a schedule | A schedule, if it runs one; otherwise check when the owner asks |
 
-A scheduled check misses nothing that stays open: an item stays in `sessions_list` until it closes, and a message
-stays in `messages_inbox` until someone marks it read. It learns of them later, and a session item that opens and
-closes between two checks is not seen.
+A scheduled check learns of things later, and it sees only what is still there:
+
+- A session item stays in `sessions_list` until it closes, so a check sees it unless it opens and closes between two
+  checks.
+- `messages_inbox` returns at most the 50 oldest unread messages, and messages are kept for 30 days. While unread
+  messages pile up, newer ones stay out of view. After telling the owner about messages, ask whether to mark the
+  handled ones read with `messages_mark_read`, or read each contact's `messages_history` for newer messages.
 
 ## Tell the owner instead of acting
 

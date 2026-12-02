@@ -50,7 +50,8 @@ jobs:
           zip -X -r ../opentag-chatgpt.zip plugin.json mcp.json assets skills
           unzip -l ../opentag-chatgpt.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: opentag-chatgpt
           path: opentag-chatgpt.zip
+          archive: false
+          if-no-files-found: error
