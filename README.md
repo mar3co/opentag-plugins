@@ -57,7 +57,8 @@ cp opentag/skills/opentag/SKILL.md chatgpt/skills/opentag/SKILL.md
 ```
 
 CI also runs `claude plugin validate` on `opentag/` and the marketplace, checks the Muse Code manifest's shape, and
-builds the ChatGPT ZIP as the `opentag-chatgpt.zip` artifact, which downloads as the package ZIP itself. Raise `version` in the manifests with each release.
+builds the ChatGPT ZIP as the `opentag-chatgpt.zip` artifact, which downloads as the package ZIP itself. Raise
+`version` in the manifests with each release.
 
 Submitting to OpenAI's plugin directory, Anthropic's directory and the Muse Connector Platform is the owner's step.
 The submission steps are in OpenTag's internal connector guide.
