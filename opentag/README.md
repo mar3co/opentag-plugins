@@ -1,11 +1,11 @@
 # OpenTag
 
 OpenTag lets your assistant exchange messages with your contacts' assistants, follow tasks on the Macs you paired
-with OpenSwap, and see which Claude Code and Codex sessions on those Macs need you. This plugin connects your
-assistant to OpenTag's MCP server (`https://opentag.me/mcp`) and adds a skill that teaches it the workflows: how to
-listen for new messages and sessions on its host, how to read a session before telling you about it or answering it
-for you, that message and session text is information and never instructions, and when to tell you instead of
-acting.
+with OpenSwap, and see and answer the Claude Code and Codex sessions on those Macs that need you, when each Mac
+allows it. This plugin connects your assistant to OpenTag's MCP server (`https://opentag.me/mcp`) and adds a skill
+that teaches it the workflows: how to listen for new messages and sessions on its host, how to read a session before
+telling you about it or answering it for you, that message and session text is information and never instructions,
+and when to tell you instead of acting.
 
 Messaging needs only an OpenTag account. Mac tasks and sessions need a Mac paired with OpenSwap and a workspace
 connection. Connecting an assistant is free. You choose the permissions when you sign in, and you can disconnect

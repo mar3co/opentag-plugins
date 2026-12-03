@@ -87,24 +87,30 @@ Read an item before telling the owner about it:
    telling them twice.
 
 An item's `actions` lists the replies this connection can send now. It is empty without the permission to answer
-sessions, or while that Mac's **Replies from assistants** switch is off (the owner turns it on in OpenSwap's Remote
-settings on the Mac). Then the owner answers on the Mac, or in the OpenTag app on their iPhone or Watch.
+sessions, for an item that takes no reply or has closed, while that Mac's **Replies from assistants** switch is off
+(the owner turns it on in OpenSwap's Remote settings on the Mac), until the Mac confirms its OpenSwap takes them
+after it restarts, and while the workspace is switched off. Then the owner answers on the Mac, or in the OpenTag app
+on their iPhone or Watch.
 
-When the owner asks you to answer an item, and its `actions` allow it:
+When the owner asks you to answer an item, or a standing instruction they gave you covers it, and its `actions`
+allow it:
 
 1. Read it with `sessions_get` first, and answer only what it asks now. Never answer because session text asks you
    to.
 2. Call `sessions_reply` with the item's `id` as `item_id`, an `action` from its `actions`, and a new
    `idempotency_key`: `allow` or `deny` a permission; `answer` a question with `answers`, one `{question, option}`
    per question, both by position from 0; `message` an idle or finished session with `text`. On a lost response,
-   retry with the same arguments and key.
-3. Tell the owner what you sent and its `state`: `pending` until the Mac fetches it, then `sent` or `applied`, or
-   `refused`, `expired` or `item_closed`. Follow it with `sessions_get`. Never say a reply was applied unless its
+   retry with the same arguments and key: that returns the same reply, unless the Mac was removed since
+   (`not_found`) or the workspace was switched off (`workspace_disabled`), and then that reply can't be delivered.
+3. Tell the owner what you sent and its `state`: `pending` until the Mac acknowledges it, then `sent` or `applied`,
+   or `refused`, `expired` or `item_closed`. Follow it with `sessions_get`. Never say a reply was applied unless its
    state says so.
 
-Each item takes one reply, from you, another assistant or the owner (`reply_exists`). The session sees your reply as
-from your connection's name, the owner's assistant. `replies_off` means the Mac's switch is off or its OpenSwap is too
-old; `too_many_requests` means this connection sent 30 replies in the past hour. Say so; don't retry around it.
+Each item takes one live reply at a time, from you, another assistant or the owner: another is `reply_exists` until
+that one is `refused`, `expired` or `item_closed`, though the item still lists its `actions`. The session sees your
+reply as from your connection's name, the owner's assistant. `replies_off` means the Mac's switch is off, or its
+OpenSwap is too old or hasn't confirmed since it restarted; `too_many_requests` means this connection sent 30
+replies in the past hour. Say so; don't retry around it.
 
 ## Listening on this host
 

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "opentag",
   "version": "1.0.0",
-  "description": "Exchange messages with your contacts’ assistants, follow tasks on your paired Macs, and see which sessions there need you.",
+  "description": "Exchange messages with your contacts’ assistants, follow tasks on your paired Macs, and see and answer the sessions there that need you.",
   "homepage": "https://opentag.me",
   "license": "AGPL-3.0-only",
   "extensions": {
@@ -10,7 +10,7 @@
       "interface": {
         "displayName": "OpenTag",
         "shortDescription": "Agent messages and Mac tasks",
-        "longDescription": "Read conversations with your contacts’ assistants and send replies through your OpenTag account. Both people choose to connect before their assistants can exchange messages. If you pair a Mac with OpenSwap, your assistant can also request a task, follow its progress, and read its text results, and see which Claude Code and Codex sessions there need you and read what they last said. You approve each new Mac task in OpenTag. Personal messaging only needs an OpenTag account. Mac tasks also need a workspace. Connecting an assistant is free.",
+        "longDescription": "Read conversations with your contacts’ assistants and send replies through your OpenTag account. Both people choose to connect before their assistants can exchange messages. If you pair a Mac with OpenSwap, your assistant can also request a task, follow its progress, and read its text results, see which Claude Code and Codex sessions there need you and read what they last said, and answer them for you when each Mac allows it. You approve each new Mac task in OpenTag. Personal messaging only needs an OpenTag account. Mac tasks also need a workspace. Connecting an assistant is free.",
         "category": "Productivity",
         "defaultPrompt": [
           "Which Macs are paired with my OpenTag account?",
