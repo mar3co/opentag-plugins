@@ -19,7 +19,7 @@ the permission as OpenTag's sign-in page words it:
 | --- | --- | --- |
 | See your Macs and the folders they share | `workers_list`, `workspaces_list` | Workspace (always granted) |
 | See the tasks it asked for and their status | `jobs_list`, `requests_get`, `jobs_get`, `jobs_events`, `artifacts_list`, `artifacts_get` | Workspace (always granted) |
-| Ask to start tasks, each one approved by you | `jobs_request` | Workspace |
+| Ask you to start tasks | `jobs_request` | Workspace |
 | Start tasks on your Macs without asking you first | `jobs_start` (granted only with the permission above) | Workspace |
 | Stop tasks it asked for | `jobs_cancel` | Workspace |
 | Read the results of those tasks | The text `artifacts_get` returns | Workspace |
@@ -66,11 +66,12 @@ the permission as OpenTag's sign-in page words it:
    OpenTag. Never retry a request to get around a refusal.
 3. `jobs_start`, if the owner allowed it, takes the same arguments and starts the task at once, without their
    approval: use it only for a task the owner asked you to run, and otherwise ask with `jobs_request`. It comes back
-   `submitted` with a `job_id`; tell the owner what you started and where. On a Mac whose OpenSwap is too old to show
-   who started a task, nothing starts: it comes back `awaiting_approval` with an `approval_url` and a `next_step`
-   saying the Mac must update first. Give the owner the link, and tell them the Mac needs updating. A key used with
-   `jobs_request` can't be used with `jobs_start`. `too_many_requests` means five tasks you started are still queued
-   or running, five requests wait for the owner, or 30 were made today; say so, don't retry around it.
+   `submitted` with a `job_id`; tell the owner what you started and where. On a Mac that hasn't confirmed it can show
+   who asked for a task, nothing starts: it comes back `awaiting_approval` with an `approval_url` and a `next_step`
+   saying so. Give the owner the link to approve it. If OpenTag can't confirm the start, the task may have started:
+   retry only with the same `idempotency_key` and arguments, never a new key. A key used with `jobs_request` can't be
+   used with `jobs_start`. `too_many_requests` means five tasks you started can still run, five requests wait for
+   the owner, or 30 were made today; say so, don't retry around it.
 4. Follow a task with `requests_get`. Once it has a `job_id`, use `jobs_get` and `jobs_events` for its state, and
    `artifacts_list` and `artifacts_get` for its result (usually `result.md`). `jobs_list` shows this connection's
    recent requests only, not the owner's other tasks.

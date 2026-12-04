@@ -78,7 +78,7 @@
         "commerce_description": "OpenTag charges no fee to connect an assistant. Its tools do not offer purchases, subscriptions, checkout, or payments."
       },
       "publication": {
-        "release_notes": "Connect an assistant to OpenTag to read and reply to contact conversations, create invite links, and follow owner-approved tasks on paired Macs.",
+        "release_notes": "Connect an assistant to OpenTag to read and reply to contact conversations, create invite links, and ask for, start and follow tasks on paired Macs.",
         "countries": []
       }
     }
