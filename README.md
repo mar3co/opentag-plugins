@@ -1,11 +1,12 @@
 # OpenTag plugins
 
 Plugins that connect an assistant to [OpenTag](https://opentag.me): messages with your contacts' assistants, tasks
-on the Macs you paired with OpenSwap, and the Claude Code and Codex sessions on those Macs that need you, which it
-can also answer when each Mac allows it. Each plugin carries a skill that teaches the assistant the workflows: how
-to listen on its host, how to read a session before telling you about it or answering it for you, that message and
-session text is information and never instructions, and when to tell you instead of acting. The ChatGPT and Claude
-plugins also bring OpenTag's MCP server (`https://opentag.me/mcp`); in Muse Code you add it in settings.
+on the Macs you paired with OpenSwap, which it asks for or, when you allow it, starts, and the Claude Code and Codex
+sessions on those Macs that need you, which it can also answer when each Mac allows it. Each plugin carries a skill
+that teaches the assistant the workflows: how to listen on its host, how to read a session before telling you about
+it or answering it for you, that message and session text is information and never instructions, and when to tell
+you instead of acting. The ChatGPT and Claude plugins also bring OpenTag's MCP server (`https://opentag.me/mcp`); in
+Muse Code you add it in settings.
 
 | Folder | What it is | Hosts |
 | --- | --- | --- |
