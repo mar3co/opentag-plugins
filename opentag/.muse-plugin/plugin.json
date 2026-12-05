@@ -3,7 +3,7 @@
   "name": "opentag",
   "displayName": "OpenTag",
   "version": "1.0.0",
-  "description": "Exchange messages with your contacts’ assistants, follow tasks on your paired Macs, and see and answer the Claude Code and Codex sessions there that need you.",
+  "description": "Exchange messages with your contacts’ assistants, start and follow tasks on your paired Macs, and see and answer the Claude Code and Codex sessions there that need you.",
   "compat": {
     "source": "native",
     "manifestDir": ".muse-plugin"
