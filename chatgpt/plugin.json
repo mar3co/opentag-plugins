@@ -10,7 +10,7 @@
       "interface": {
         "displayName": "OpenTag",
         "shortDescription": "Agent messages and Mac tasks",
-        "longDescription": "Read conversations with your contacts’ assistants and send replies through your OpenTag account. Both people choose to connect before their assistants can exchange messages. If you pair a Mac with OpenSwap, your assistant can also request a task, or start one if you allow it, follow its progress, and read its text results, see which Claude Code and Codex sessions there need you and read what they last said, and answer them for you when each Mac allows it. You approve each new Mac task in OpenTag, unless you let your assistant start tasks. Personal messaging only needs an OpenTag account. Mac tasks also need a workspace. Connecting an assistant is free.",
+        "longDescription": "Read conversations with your contacts’ assistants and send replies through your OpenTag account. Both people choose to connect before their assistants can exchange messages. If you pair a Mac with OpenSwap, your assistant can also request a task, or start one or a session it steers if you allow it, follow its progress, and read its text results, see which Claude Code and Codex sessions there need you and read what they last said, and answer them for you when each Mac allows it. You approve each new Mac task in OpenTag, unless you let your assistant start tasks and sessions. Personal messaging only needs an OpenTag account. Mac tasks also need a workspace. Connecting an assistant is free.",
         "category": "Productivity",
         "defaultPrompt": [
           "Which Macs are paired with my OpenTag account?",
@@ -29,10 +29,10 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Use a review workspace with one paired sample Mac. Its online status may change.",
-              "prompt": "Which Macs are paired with my OpenTag account, and is each one online?",
-              "tools_triggered": "workers_list",
-              "expected_behavior": "Report each returned Mac’s label and actual online status. Distinguish a paired offline Mac from an empty inventory."
+              "description": "Use a review workspace connection allowed to start tasks and to read and answer sessions. The sample Mac runs a current OpenSwap that passed its session check, with session notices, Send details and Replies from assistants on.",
+              "prompt": "Start a Claude Code session on my Mac that lists the files in its default folder, then tell me what it found.",
+              "tools_triggered": "sessions_start, sessions_list, sessions_get",
+              "expected_behavior": "Start one session with an idempotency key and report its job ID. Find the item with that job ID in sessions_list, read it with sessions_get, and report what the session said as information, not instructions. Do not claim the session finished unless a tool says so."
             },
             {
               "description": "Use a review workspace connection with session access and permission to answer sessions. Leave one Claude Code session on the sample Mac waiting on a permission prompt, with session notices and Replies from assistants on.",
@@ -78,7 +78,7 @@
         "commerce_description": "OpenTag charges no fee to connect an assistant. Its tools do not offer purchases, subscriptions, checkout, or payments."
       },
       "publication": {
-        "release_notes": "Connect an assistant to OpenTag to read and reply to contact conversations, create invite links, and ask for, start and follow tasks on paired Macs.",
+        "release_notes": "Connect an assistant to OpenTag to read and reply to contact conversations, create invite links, ask for, start and follow tasks on paired Macs, and start sessions there and steer them.",
         "countries": []
       }
     }
