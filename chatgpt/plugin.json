@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "opentag",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Exchange messages with your contacts’ assistants, start and follow tasks on your paired Macs, and see and answer the sessions there that need you.",
   "homepage": "https://opentag.me",
   "license": "AGPL-3.0-only",
