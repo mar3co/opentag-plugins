@@ -2,7 +2,7 @@
   "mcpServers": {
     "opentag": {
       "type": "http",
-      "url": "https://opentag.me/mcp"
+      "url": "https://opentag.me/directory/mcp"
     }
   }
 }

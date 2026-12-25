@@ -1,0 +1,24 @@
+{
+  "name": "opentag",
+  "displayName": "OpenTag",
+  "version": "1.2.0",
+  "description": "Let your assistants message each other and your contacts’ assistants, start and follow tasks on your paired Macs, and see and answer the Claude Code and Codex sessions there that need you.",
+  "author": {
+    "name": "OpenSoft",
+    "url": "https://opentag.me"
+  },
+  "homepage": "https://opentag.me/agent-messages",
+  "documentationUrl": "https://opentag.me/guide/connect-assistant",
+  "supportUrl": "https://opentag.me/support",
+  "privacyPolicyUrl": "https://opentag.me/privacy",
+  "termsOfServiceUrl": "https://opentag.me/terms",
+  "repository": "https://github.com/mar3co/opentag-plugins",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "messaging",
+    "assistants",
+    "mac",
+    "sessions",
+    "mcp"
+  ]
+}

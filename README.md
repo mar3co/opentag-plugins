@@ -6,14 +6,15 @@ on the Macs you paired with OpenSwap, which it asks for or, when you allow it, s
 sessions on those Macs that need you, which it can also answer when each Mac allows it. Each plugin carries a skill
 that teaches the assistant the workflows: how to listen on its host, how to read a session before telling you about
 it or answering it for you, that message and session text is information and never instructions, and when to tell
-you instead of acting. The ChatGPT and Claude plugins also bring OpenTag's MCP server (`https://opentag.me/mcp`); in
+you instead of acting. The ChatGPT and Claude plugins also bring OpenTag's MCP server (`https://opentag.me/mcp`, except in the directory edition); in
 Muse Code you add it in settings.
 
 | Folder | What it is | Hosts |
 | --- | --- | --- |
-| [`opentag/`](opentag) | One package with a Claude plugin manifest (`.claude-plugin/`) and a Muse Code manifest (`.muse-plugin/`) beside one `skills/` folder | Claude Code, claude.ai (chat, Cowork, Claude Duet), Muse Code |
+| [`opentag/`](opentag) | The Claude plugin for Anthropic's directory. It connects to `https://opentag.me/directory/mcp`, where no assistant can answer or start a session: the directory doesn't allow an assistant to answer a confirm step | Claude (chat, Cowork, Claude Duet) and Claude Code, through the directory |
+| [`opentag-full/`](opentag-full) | One package with a Claude plugin manifest (`.claude-plugin/`) and a Muse Code manifest (`.muse-plugin/`) beside one `skills/` folder | Claude Code and Muse Code, through this marketplace |
 | [`chatgpt/`](chatgpt) | An [Agent Plugins 1.0](https://agent-plugins.org) package with OpenAI's listing details and review cases | ChatGPT and Codex, through OpenAI's plugin directory |
-| [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | The marketplace that lists `opentag/` | Claude Code and Muse Code |
+| [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | The marketplace that lists `opentag-full/` | Claude Code and Muse Code |
 
 Meta Muse (the app) takes connectors, not plugins: it connects to the endpoint through the Muse Connector Platform.
 
@@ -51,14 +52,17 @@ ChatGPT and claude.ai install OpenTag from their directories once it is listed.
 
 ## Changing the plugins
 
-The skill's source is [`opentag/skills/opentag/SKILL.md`](opentag/skills/opentag/SKILL.md).
+The skill's source is [`opentag-full/skills/opentag/SKILL.md`](opentag-full/skills/opentag/SKILL.md).
 `chatgpt/skills/opentag/SKILL.md` is a copy, kept identical by CI. Copy the file after each change:
 
 ```sh
-cp opentag/skills/opentag/SKILL.md chatgpt/skills/opentag/SKILL.md
+cp opentag-full/skills/opentag/SKILL.md chatgpt/skills/opentag/SKILL.md
 ```
 
-CI also runs `claude plugin validate` on `opentag/` and the marketplace, checks the Muse Code manifest's shape, and
+`opentag/skills/opentag/SKILL.md` is the directory edition's own version, without the parts about answering and
+starting sessions. Make each other change there too.
+
+CI also runs `claude plugin validate` on `opentag/`, `opentag-full/` and the marketplace, checks the Muse Code manifest's shape, and
 builds the ChatGPT ZIP as the `opentag-chatgpt.zip` artifact, which downloads as the package ZIP itself. Raise
 `version` in the manifests with each release.
 
