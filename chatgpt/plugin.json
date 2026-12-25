@@ -23,7 +23,7 @@
         "termsOfServiceURL": "https://opentag.me/terms",
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png",
-        "developerName": "SecureSuite LLC"
+        "developerName": "OpenSoft"
       },
       "review": {
         "test_cases": {
@@ -84,6 +84,6 @@
     }
   },
   "author": {
-    "name": "SecureSuite LLC"
+    "name": "OpenSoft"
   }
 }

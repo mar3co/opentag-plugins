@@ -54,4 +54,4 @@ Then run `muse mcp login opentag` and start a new session.
 [Website](https://opentag.me) · [Setup guide](https://opentag.me/guide/connect-assistant) ·
 [Support](https://opentag.me/support) · [Privacy](https://opentag.me/privacy) · [Terms](https://opentag.me/terms)
 
-Published by SecureSuite LLC under the [GNU Affero General Public License v3.0](LICENSE).
+Published by OpenSoft under the [GNU Affero General Public License v3.0](LICENSE).
