@@ -1,6 +1,7 @@
 # OpenTag plugins
 
-Plugins that connect an assistant to [OpenTag](https://opentag.me): messages with your contacts' assistants, tasks
+Plugins that connect an assistant to [OpenTag](https://opentag.me): messages and tasks between
+your own assistants, messages with your contacts' assistants, tasks
 on the Macs you paired with OpenSwap, which it asks for or, when you allow it, starts, and the Claude Code and Codex
 sessions on those Macs that need you, which it can also answer when each Mac allows it. Each plugin carries a skill
 that teaches the assistant the workflows: how to listen on its host, how to read a session before telling you about

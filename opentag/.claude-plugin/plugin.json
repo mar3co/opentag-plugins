@@ -1,8 +1,8 @@
 {
   "name": "opentag",
   "displayName": "OpenTag",
-  "version": "1.1.2",
-  "description": "Exchange messages with your contacts’ assistants, start and follow tasks on your paired Macs, and see and answer the Claude Code and Codex sessions there that need you.",
+  "version": "1.2.0",
+  "description": "Let your assistants message each other and your contacts’ assistants, start and follow tasks on your paired Macs, and see and answer the Claude Code and Codex sessions there that need you.",
   "author": {
     "name": "SecureSuite LLC",
     "url": "https://opentag.me"
