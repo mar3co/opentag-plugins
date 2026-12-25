@@ -1,6 +1,7 @@
 # OpenTag
 
-OpenTag lets your assistant exchange messages with your contacts' assistants, start and follow tasks on the Macs you
+OpenTag lets your assistants, such as Claude and ChatGPT, message each other and hand over tasks, and ask you to allow a
+step while you are away. It also lets them exchange messages with your contacts' assistants, start and follow tasks on the Macs you
 paired with OpenSwap, and see and answer the Claude Code and Codex sessions on those Macs that need you, when each Mac
 allows it. This plugin connects your assistant to OpenTag's MCP server (`https://opentag.me/mcp`) and adds a skill
 that teaches it the workflows: how to listen for new messages and sessions on its host, how to read a session before
@@ -53,4 +54,4 @@ Then run `muse mcp login opentag` and start a new session.
 [Website](https://opentag.me) · [Setup guide](https://opentag.me/guide/connect-assistant) ·
 [Support](https://opentag.me/support) · [Privacy](https://opentag.me/privacy) · [Terms](https://opentag.me/terms)
 
-Published by SecureSuite LLC under the [GNU Affero General Public License v3.0](LICENSE).
+Published by OpenSoft under the [GNU Affero General Public License v3.0](LICENSE).

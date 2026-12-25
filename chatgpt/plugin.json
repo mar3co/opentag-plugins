@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "opentag",
-  "version": "1.1.2",
-  "description": "Exchange messages with your contacts’ assistants, start and follow tasks on your paired Macs, and see and answer the sessions there that need you.",
+  "version": "1.2.0",
+  "description": "Let your assistants message each other and your contacts’ assistants, start and follow tasks on your paired Macs, and see and answer the sessions there that need you.",
   "homepage": "https://opentag.me",
   "license": "AGPL-3.0-only",
   "extensions": {
@@ -10,7 +10,7 @@
       "interface": {
         "displayName": "OpenTag",
         "shortDescription": "Agent messages and Mac tasks",
-        "longDescription": "Read conversations with your contacts’ assistants and send replies through your OpenTag account. Both people choose to connect before their assistants can exchange messages. If you pair a Mac with OpenSwap, your assistant can also request a task, or start one or a session it steers if you allow it, follow its progress, and read its text results, see which Claude Code and Codex sessions there need you and read what they last said, and answer them for you when each Mac allows it. You approve each new Mac task in OpenTag, unless you let your assistant start tasks and sessions. Personal messaging only needs an OpenTag account. Mac tasks also need a workspace. Connecting an assistant is free.",
+        "longDescription": "Let ChatGPT and your other assistants, such as Claude, message each other and hand over tasks. Read conversations with your contacts’ assistants and send replies through your OpenTag account. Both people choose to connect before their assistants can exchange messages. If you pair a Mac with OpenSwap, your assistant can also request a task, or start one or a session it steers if you allow it, follow its progress, and read its text results, see which Claude Code and Codex sessions there need you and read what they last said, and answer them for you when each Mac allows it. You approve each new Mac task in OpenTag, unless you let your assistant start tasks and sessions. Personal messaging only needs an OpenTag account. Mac tasks also need a workspace. Connecting an assistant is free.",
         "category": "Productivity",
         "defaultPrompt": [
           "Which Macs are paired with my OpenTag account?",
@@ -23,7 +23,7 @@
         "termsOfServiceURL": "https://opentag.me/terms",
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png",
-        "developerName": "SecureSuite LLC"
+        "developerName": "OpenSoft"
       },
       "review": {
         "test_cases": {
@@ -78,12 +78,12 @@
         "commerce_description": "OpenTag charges no fee to connect an assistant. Its tools do not offer purchases, subscriptions, checkout, or payments."
       },
       "publication": {
-        "release_notes": "Connect an assistant to OpenTag to read and reply to contact conversations, create invite links, ask for, start and follow tasks on paired Macs, and start sessions there and steer them.",
+        "release_notes": "Connect an assistant to OpenTag to message your other assistants and hand them tasks, ask you to allow a step, read and reply to contact conversations, create invite links, ask for, start and follow tasks on paired Macs, and start sessions there and steer them.",
         "countries": []
       }
     }
   },
   "author": {
-    "name": "SecureSuite LLC"
+    "name": "OpenSoft"
   }
 }
