@@ -50,6 +50,9 @@ Then run `muse mcp login opentag` and start a new session.
 
 ChatGPT and claude.ai install OpenTag from their directories once it is listed.
 
+The ChatGPT ZIP is only for OpenAI's submission portal. Uploaded to ChatGPT as a personal plugin, it loaded the skill but no
+OpenTag tools. Until OpenTag is listed, choose **Add custom MCP server** in ChatGPT and enter `https://opentag.me/mcp`.
+
 ## Changing the plugins
 
 The skill's source is [`opentag-full/skills/opentag/SKILL.md`](opentag-full/skills/opentag/SKILL.md).
