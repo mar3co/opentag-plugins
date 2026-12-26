@@ -15,7 +15,13 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: ChatGPT copy of the skill matches the shared one
-        run: diff -r opentag/skills chatgpt/skills
+        run: diff -r opentag-full/skills chatgpt/skills
+
+      # Anthropic's directory refuses a confirm step that an assistant answers.
+      - name: The directory edition can't answer sessions
+        run: |
+          jq -e '.mcpServers.opentag.url == "https://opentag.me/directory/mcp"' opentag/.mcp.json
+          ! grep -rnE 'sessions_reply|sessions_start' opentag
 
       # OpenAI's first MCP review takes exactly five positive and three negative cases.
       - name: ChatGPT review cases
@@ -33,10 +39,11 @@ jobs:
       - name: Validate the Claude plugin and the marketplace
         run: |
           claude plugin validate --profile directory --strict ./opentag
+          claude plugin validate --profile directory --strict ./opentag-full
           claude plugin validate --strict .
 
       - name: Check the Muse Code manifest
-        working-directory: opentag
+        working-directory: opentag-full
         run: |
           jq -e --arg name "$(jq -r '.name' .claude-plugin/plugin.json)" '
             def id: type == "string" and test("^[a-z0-9][a-z0-9._-]{0,79}$");

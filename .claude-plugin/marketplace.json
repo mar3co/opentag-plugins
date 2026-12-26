@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "opentag",
-      "source": "./opentag",
+      "source": "./opentag-full",
       "description": "Let your assistants message each other and your contacts’ assistants, start and follow tasks on your paired Macs, and see and answer the Claude Code and Codex sessions there that need you."
     }
   ]
