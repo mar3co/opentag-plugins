@@ -29,6 +29,15 @@ jobs:
           jq -e '.extensions["com.openai"].review.test_cases
             | (.positive | length) == 5 and (.negative | length) == 3' chatgpt/plugin.json
 
+      # OpenAI requires these addresses in the package for a public submission, even though the server publishes them.
+      - name: ChatGPT sign-in addresses
+        run: |
+          jq -e '.mcpServers.opentag.extensions["com.openai"].auth
+            | .client == {mode: "dcr"}
+            and .authorizationUrl == "https://opentag.me/oauth/authorize"
+            and .tokenUrl == "https://opentag.me/oauth/token"
+            and .registrationUrl == "https://opentag.me/oauth/register"' chatgpt/mcp.json
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24

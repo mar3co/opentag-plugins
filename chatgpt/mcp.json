@@ -8,7 +8,12 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "client": { "mode": "dcr" }
+            "authorizationUrl": "https://opentag.me/oauth/authorize",
+            "tokenUrl": "https://opentag.me/oauth/token",
+            "registrationUrl": "https://opentag.me/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }
